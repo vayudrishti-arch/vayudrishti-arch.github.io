@@ -1,7 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VayuDrishti nightly learning</title>
-<style>body{font:15px/1.5 system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:#1b2430}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:.3rem .5rem;text-align:left;vertical-align:top}.ok{color:#0a7a3b}.bad{color:#b3261e}code{background:#f2f4f7;padding:0 .25rem}</style></head><body>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:#1b2430}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:.3rem .5rem;text-align:left;vertical-align:top}.ok{color:#0a7a3b}.bad{color:#b3261e}code{background:#f2f4f7;padding:0 .25rem}</style><meta name="description" content="Public log of VayuDrishti's nightly self-check: each retraining trial, its held-out evaluation against the live model, and whether it passed the promotion gates.">
+<link rel="canonical" href="https://vayudrishti-arch.github.io/nightly/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VayuDrishti", "item": "https://vayudrishti-arch.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Nightly learning", "item": "https://vayudrishti-arch.github.io/nightly/"}]}</script>
+</head><body>
 <h1>VayuDrishti nightly learning</h1><p id="note">Loading...</p><div id="latest"></div><h2>History</h2><table id="hist"></table>
-<p><a href="../app/">Back to the forecast</a></p>
+<p><a href="../">VayuDrishti home</a> · <a href="../app/">Back to the forecast</a></p>
 <script>
 const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 fetch('status.json',{cache:'no-store'}).then(r=>r.json()).then(s=>{
