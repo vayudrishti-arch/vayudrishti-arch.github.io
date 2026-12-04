@@ -1,6 +1,163 @@
 {
  "runs": [
   {
+   "started_ist": "2026-12-04 16:14",
+   "promotion_enabled": false,
+   "result": "kept_current_model",
+   "data": {
+    "day_files": 1075,
+    "new_days": [
+     "2026-11-28"
+    ],
+    "fetch_stopped": [],
+    "last_corpus_day_before": "2026-11-27",
+    "corpus_first": "2021-03-25",
+    "corpus_last": "2026-11-28",
+    "corpus_days": 2073,
+    "gaps": []
+   },
+   "champion_source": "embedded in app/index.html (v5-lead1-9112+v2-leads23)",
+   "evaluation": {
+    "window": "2026-09-30 to 2026-11-28",
+    "raw": {
+     "n": 240000,
+     "mae": 1.1995,
+     "rmse": 4.9694,
+     "heavy_days": 457,
+     "hits": 135,
+     "false_alarms": 168
+    },
+    "champion": {
+     "n": 240000,
+     "mae": 1.0029,
+     "rmse": 4.3609,
+     "heavy_days": 457,
+     "hits": 184,
+     "false_alarms": 188
+    },
+    "candidate": {
+     "n": 240000,
+     "mae": 1.2322,
+     "rmse": 4.7796,
+     "heavy_days": 457,
+     "hits": 312,
+     "false_alarms": 1399
+    },
+    "unseen_sites": {
+     "raw": {
+      "n": 28200,
+      "mae": 1.6994,
+      "rmse": 5.7004,
+      "heavy_days": 42,
+      "hits": 6,
+      "false_alarms": 32
+     },
+     "champion": {
+      "n": 28200,
+      "mae": 1.3107,
+      "rmse": 4.3131,
+      "heavy_days": 42,
+      "hits": 5,
+      "false_alarms": 15
+     },
+     "candidate": {
+      "n": 28200,
+      "mae": 1.6477,
+      "rmse": 5.037,
+      "heavy_days": 42,
+      "hits": 19,
+      "false_alarms": 212
+     }
+    },
+    "region_mae": {
+     "central": {
+      "champion": 0.4987,
+      "candidate": 0.6961
+     },
+     "east": {
+      "champion": 1.6183,
+      "candidate": 2.0435
+     },
+     "islands": {
+      "champion": 5.5036,
+      "candidate": 5.5738
+     },
+     "north": {
+      "champion": 0.3629,
+      "candidate": 0.4304
+     },
+     "northeast": {
+      "champion": 1.4093,
+      "candidate": 1.8503
+     },
+     "south": {
+      "champion": 1.7537,
+      "candidate": 2.0407
+     },
+     "west": {
+      "champion": 0.0499,
+      "candidate": 0.0754
+     }
+    },
+    "candidate_fit_through": "2026-09-29"
+   },
+   "gates": [
+    {
+     "gate": "evidence: enough heavy-rain point-days in window",
+     "pass": true,
+     "detail": "457 heavy point-days (need 300)"
+    },
+    {
+     "gate": "all-site MAE not worse than champion",
+     "pass": false,
+     "detail": "1.2322 vs 1.0029"
+    },
+    {
+     "gate": "all-site heavy-rain hits >= 98% of champion",
+     "pass": true,
+     "detail": "312 vs 184"
+    },
+    {
+     "gate": "all-site false alarms <= 102% of champion",
+     "pass": false,
+     "detail": "1399 vs 188"
+    },
+    {
+     "gate": "unseen-site MAE not worse than champion",
+     "pass": false,
+     "detail": "1.6477 vs 1.3107"
+    },
+    {
+     "gate": "unseen-site heavy hits >= 97% of champion",
+     "pass": true,
+     "detail": "19 vs 5"
+    },
+    {
+     "gate": "unseen-site false alarms <= 102% of champion",
+     "pass": false,
+     "detail": "212 vs 15"
+    },
+    {
+     "gate": "every region MAE within 3% of champion (islands 10%)",
+     "pass": false,
+     "detail": "{\"central\": {\"champion\": 0.4987, \"candidate\": 0.6961}, \"east\": {\"champion\": 1.6183, \"candidate\": 2.0435}, \"islands\": {\"champion\": 5.5036, \"candidate\": 5.5738}, \"north\": {\"champion\": 0.3629, \"candidate\": 0.4304}, \"northeast\": {\"champion\": 1.4093, \"candidate\": 1.8503}, \"south\": {\"champion\": 1.7537, \"candidate\": 2.0407}, \"west\": {\"champion\": 0.0499, \"candidate\": 0.0754}}"
+    },
+    {
+     "gate": "beats raw GFS on MAE and heavy hits",
+     "pass": false,
+     "detail": "MAE 1.2322 vs raw 1.1995, hits 312 vs 135"
+    },
+    {
+     "gate": "predictions finite and sane",
+     "pass": true,
+     "detail": "max 157.4 mm"
+    }
+   ],
+   "all_gates_pass": false,
+   "why": "all-site MAE not worse than champion (1.2322 vs 1.0029); all-site false alarms <= 102% of champion (1399 vs 188); unseen-site MAE not worse than champion (1.6477 vs 1.3107); unseen-site false alarms <= 102% of champion (212 vs 15); every region MAE within 3% of champion (islands 10%) ({\"central\": {\"champion\": 0.4987, \"candidate\": 0.6961}, \"east\": {\"champion\": 1.61); beats raw GFS on MAE and heavy hits (MAE 1.2322 vs raw 1.1995, hits 312 vs 135)",
+   "finished_ist": "2026-12-04 16:16"
+  },
+  {
    "started_ist": "2026-12-04 02:35",
    "promotion_enabled": false,
    "result": "kept_current_model",
@@ -9506,271 +9663,108 @@
    "all_gates_pass": false,
    "why": "unseen-site false alarms <= 102% of champion (140 vs 132)",
    "finished_ist": "2026-10-07 06:25"
-  },
-  {
-   "started_ist": "2026-10-06 16:11",
-   "promotion_enabled": false,
-   "result": "kept_current_model",
-   "data": {
-    "day_files": 1016,
-    "new_days": [],
-    "fetch_stopped": [],
-    "last_corpus_day_before": "2026-09-30",
-    "corpus_first": "2021-03-25",
-    "corpus_last": "2026-09-30",
-    "corpus_days": 2014,
-    "gaps": []
-   },
-   "champion_source": "embedded in app/index.html (v4-lead1-extended-history+v2-leads23)",
-   "evaluation": {
-    "window": "2026-08-02 to 2026-09-30",
-    "raw": {
-     "n": 240000,
-     "mae": 5.2997,
-     "rmse": 11.7165,
-     "heavy_days": 2075,
-     "hits": 401,
-     "false_alarms": 1291
-    },
-    "champion": {
-     "n": 240000,
-     "mae": 4.7536,
-     "rmse": 9.783,
-     "heavy_days": 2075,
-     "hits": 617,
-     "false_alarms": 1373
-    },
-    "candidate": {
-     "n": 240000,
-     "mae": 4.7857,
-     "rmse": 9.801,
-     "heavy_days": 2075,
-     "hits": 627,
-     "false_alarms": 1426
-    },
-    "unseen_sites": {
-     "raw": {
-      "n": 28200,
-      "mae": 5.7775,
-      "rmse": 12.1689,
-      "heavy_days": 214,
-      "hits": 27,
-      "false_alarms": 168
-     },
-     "champion": {
-      "n": 28200,
-      "mae": 4.8698,
-      "rmse": 9.8633,
-      "heavy_days": 214,
-      "hits": 30,
-      "false_alarms": 132
-     },
-     "candidate": {
-      "n": 28200,
-      "mae": 4.8995,
-      "rmse": 9.8785,
-      "heavy_days": 214,
-      "hits": 29,
-      "false_alarms": 141
-     }
-    },
-    "region_mae": {
-     "central": {
-      "champion": 7.5889,
-      "candidate": 7.6302
-     },
-     "east": {
-      "champion": 6.7346,
-      "candidate": 6.7701
-     },
-     "islands": {
-      "champion": 5.2659,
-      "candidate": 5.1927
-     },
-     "north": {
-      "champion": 2.8913,
-      "candidate": 2.9161
-     },
-     "northeast": {
-      "champion": 7.2431,
-      "candidate": 7.302
-     },
-     "south": {
-      "champion": 3.0846,
-      "candidate": 3.0937
-     },
-     "west": {
-      "champion": 2.2238,
-      "candidate": 2.2747
-     }
-    },
-    "candidate_fit_through": "2026-08-01"
-   },
-   "gates": [
-    {
-     "gate": "evidence: enough heavy-rain point-days in window",
-     "pass": true,
-     "detail": "2075 heavy point-days (need 300)"
-    },
-    {
-     "gate": "all-site MAE not worse than champion",
-     "pass": false,
-     "detail": "4.7857 vs 4.7536"
-    },
-    {
-     "gate": "all-site heavy-rain hits >= 98% of champion",
-     "pass": true,
-     "detail": "627 vs 617"
-    },
-    {
-     "gate": "all-site false alarms <= 102% of champion",
-     "pass": false,
-     "detail": "1426 vs 1373"
-    },
-    {
-     "gate": "unseen-site MAE not worse than champion",
-     "pass": false,
-     "detail": "4.8995 vs 4.8698"
-    },
-    {
-     "gate": "unseen-site heavy hits >= 97% of champion",
-     "pass": false,
-     "detail": "29 vs 30"
-    },
-    {
-     "gate": "unseen-site false alarms <= 102% of champion",
-     "pass": false,
-     "detail": "141 vs 132"
-    },
-    {
-     "gate": "every region MAE within 3% of champion (islands 10%)",
-     "pass": true,
-     "detail": "{\"central\": {\"champion\": 7.5889, \"candidate\": 7.6302}, \"east\": {\"champion\": 6.7346, \"candidate\": 6.7701}, \"islands\": {\"champion\": 5.2659, \"candidate\": 5.1927}, \"north\": {\"champion\": 2.8913, \"candidate\": 2.9161}, \"northeast\": {\"champion\": 7.2431, \"candidate\": 7.302}, \"south\": {\"champion\": 3.0846, \"candidate\": 3.0937}, \"west\": {\"champion\": 2.2238, \"candidate\": 2.2747}}"
-    },
-    {
-     "gate": "beats raw GFS on MAE and heavy hits",
-     "pass": true,
-     "detail": "MAE 4.7857 vs raw 5.2997, hits 627 vs 401"
-    },
-    {
-     "gate": "predictions finite and sane",
-     "pass": true,
-     "detail": "max 176.2 mm"
-    }
-   ],
-   "all_gates_pass": false,
-   "why": "all-site MAE not worse than champion (4.7857 vs 4.7536); all-site false alarms <= 102% of champion (1426 vs 1373); unseen-site MAE not worse than champion (4.8995 vs 4.8698); unseen-site heavy hits >= 97% of champion (29 vs 30); unseen-site false alarms <= 102% of champion (141 vs 132)",
-   "finished_ist": "2026-10-06 16:13"
   }
  ],
  "latest": {
-  "started_ist": "2026-12-04 02:35",
+  "started_ist": "2026-12-04 16:14",
   "promotion_enabled": false,
   "result": "kept_current_model",
   "data": {
-   "day_files": 1074,
+   "day_files": 1075,
    "new_days": [
-    "2026-11-24",
-    "2026-11-25",
-    "2026-11-26",
-    "2026-11-27"
+    "2026-11-28"
    ],
-   "fetch_stopped": [
-    [
-     "2026-11-28",
-     "RuntimeError(\"GET https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/total_precipitation/1112448.0.0 failed: <HTTPError 404: 'Not Found'>\")"
-    ]
-   ],
-   "last_corpus_day_before": "2026-11-23",
+   "fetch_stopped": [],
+   "last_corpus_day_before": "2026-11-27",
    "corpus_first": "2021-03-25",
-   "corpus_last": "2026-11-27",
-   "corpus_days": 2072,
+   "corpus_last": "2026-11-28",
+   "corpus_days": 2073,
    "gaps": []
   },
   "champion_source": "embedded in app/index.html (v5-lead1-9112+v2-leads23)",
   "evaluation": {
-   "window": "2026-09-29 to 2026-11-27",
+   "window": "2026-09-30 to 2026-11-28",
    "raw": {
     "n": 240000,
-    "mae": 1.22,
-    "rmse": 5.008,
+    "mae": 1.1995,
+    "rmse": 4.9694,
     "heavy_days": 457,
     "hits": 135,
-    "false_alarms": 173
+    "false_alarms": 168
    },
    "champion": {
     "n": 240000,
-    "mae": 1.018,
-    "rmse": 4.3739,
+    "mae": 1.0029,
+    "rmse": 4.3609,
     "heavy_days": 457,
     "hits": 184,
     "false_alarms": 188
    },
    "candidate": {
     "n": 240000,
-    "mae": 1.2512,
-    "rmse": 4.8048,
+    "mae": 1.2322,
+    "rmse": 4.7796,
     "heavy_days": 457,
-    "hits": 316,
-    "false_alarms": 1410
+    "hits": 312,
+    "false_alarms": 1399
    },
    "unseen_sites": {
     "raw": {
      "n": 28200,
-     "mae": 1.7304,
-     "rmse": 5.7397,
+     "mae": 1.6994,
+     "rmse": 5.7004,
      "heavy_days": 42,
      "hits": 6,
      "false_alarms": 32
     },
     "champion": {
      "n": 28200,
-     "mae": 1.3382,
-     "rmse": 4.3534,
+     "mae": 1.3107,
+     "rmse": 4.3131,
      "heavy_days": 42,
      "hits": 5,
      "false_alarms": 15
     },
     "candidate": {
      "n": 28200,
-     "mae": 1.6916,
-     "rmse": 5.1705,
+     "mae": 1.6477,
+     "rmse": 5.037,
      "heavy_days": 42,
      "hits": 19,
-     "false_alarms": 226
+     "false_alarms": 212
     }
    },
    "region_mae": {
     "central": {
-     "champion": 0.5039,
-     "candidate": 0.7002
+     "champion": 0.4987,
+     "candidate": 0.6961
     },
     "east": {
-     "champion": 1.6307,
-     "candidate": 2.0741
+     "champion": 1.6183,
+     "candidate": 2.0435
     },
     "islands": {
-     "champion": 5.5712,
-     "candidate": 5.6564
+     "champion": 5.5036,
+     "candidate": 5.5738
     },
     "north": {
-     "champion": 0.3701,
-     "candidate": 0.4317
+     "champion": 0.3629,
+     "candidate": 0.4304
     },
     "northeast": {
-     "champion": 1.4557,
-     "candidate": 1.9076
+     "champion": 1.4093,
+     "candidate": 1.8503
     },
     "south": {
-     "champion": 1.7784,
-     "candidate": 2.0714
+     "champion": 1.7537,
+     "candidate": 2.0407
     },
     "west": {
-     "champion": 0.0533,
-     "candidate": 0.078
+     "champion": 0.0499,
+     "candidate": 0.0754
     }
    },
-   "candidate_fit_through": "2026-09-28"
+   "candidate_fit_through": "2026-09-29"
   },
   "gates": [
    {
@@ -9781,22 +9775,22 @@
    {
     "gate": "all-site MAE not worse than champion",
     "pass": false,
-    "detail": "1.2512 vs 1.018"
+    "detail": "1.2322 vs 1.0029"
    },
    {
     "gate": "all-site heavy-rain hits >= 98% of champion",
     "pass": true,
-    "detail": "316 vs 184"
+    "detail": "312 vs 184"
    },
    {
     "gate": "all-site false alarms <= 102% of champion",
     "pass": false,
-    "detail": "1410 vs 188"
+    "detail": "1399 vs 188"
    },
    {
     "gate": "unseen-site MAE not worse than champion",
     "pass": false,
-    "detail": "1.6916 vs 1.3382"
+    "detail": "1.6477 vs 1.3107"
    },
    {
     "gate": "unseen-site heavy hits >= 97% of champion",
@@ -9806,27 +9800,27 @@
    {
     "gate": "unseen-site false alarms <= 102% of champion",
     "pass": false,
-    "detail": "226 vs 15"
+    "detail": "212 vs 15"
    },
    {
     "gate": "every region MAE within 3% of champion (islands 10%)",
     "pass": false,
-    "detail": "{\"central\": {\"champion\": 0.5039, \"candidate\": 0.7002}, \"east\": {\"champion\": 1.6307, \"candidate\": 2.0741}, \"islands\": {\"champion\": 5.5712, \"candidate\": 5.6564}, \"north\": {\"champion\": 0.3701, \"candidate\": 0.4317}, \"northeast\": {\"champion\": 1.4557, \"candidate\": 1.9076}, \"south\": {\"champion\": 1.7784, \"candidate\": 2.0714}, \"west\": {\"champion\": 0.0533, \"candidate\": 0.078}}"
+    "detail": "{\"central\": {\"champion\": 0.4987, \"candidate\": 0.6961}, \"east\": {\"champion\": 1.6183, \"candidate\": 2.0435}, \"islands\": {\"champion\": 5.5036, \"candidate\": 5.5738}, \"north\": {\"champion\": 0.3629, \"candidate\": 0.4304}, \"northeast\": {\"champion\": 1.4093, \"candidate\": 1.8503}, \"south\": {\"champion\": 1.7537, \"candidate\": 2.0407}, \"west\": {\"champion\": 0.0499, \"candidate\": 0.0754}}"
    },
    {
     "gate": "beats raw GFS on MAE and heavy hits",
     "pass": false,
-    "detail": "MAE 1.2512 vs raw 1.22, hits 316 vs 135"
+    "detail": "MAE 1.2322 vs raw 1.1995, hits 312 vs 135"
    },
    {
     "gate": "predictions finite and sane",
     "pass": true,
-    "detail": "max 161.5 mm"
+    "detail": "max 157.4 mm"
    }
   ],
   "all_gates_pass": false,
-  "why": "all-site MAE not worse than champion (1.2512 vs 1.018); all-site false alarms <= 102% of champion (1410 vs 188); unseen-site MAE not worse than champion (1.6916 vs 1.3382); unseen-site false alarms <= 102% of champion (226 vs 15); every region MAE within 3% of champion (islands 10%) ({\"central\": {\"champion\": 0.5039, \"candidate\": 0.7002}, \"east\": {\"champion\": 1.63); beats raw GFS on MAE and heavy hits (MAE 1.2512 vs raw 1.22, hits 316 vs 135)",
-  "finished_ist": "2026-12-04 02:41"
+  "why": "all-site MAE not worse than champion (1.2322 vs 1.0029); all-site false alarms <= 102% of champion (1399 vs 188); unseen-site MAE not worse than champion (1.6477 vs 1.3107); unseen-site false alarms <= 102% of champion (212 vs 15); every region MAE within 3% of champion (islands 10%) ({\"central\": {\"champion\": 0.4987, \"candidate\": 0.6961}, \"east\": {\"champion\": 1.61); beats raw GFS on MAE and heavy hits (MAE 1.2322 vs raw 1.1995, hits 312 vs 135)",
+  "finished_ist": "2026-12-04 16:16"
  },
  "promotion_enabled": false,
  "note": "VayuDrishti nightly learning. Research product, not an official warning service. ERA5 reference data arrives about 6 days late, so the model learns from days about 6 days old."
